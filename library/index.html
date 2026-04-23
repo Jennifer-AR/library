@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Personal Curation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#">The Personal Curation</a>
+      <button class="meta-button" id="aboutButton" type="button">About</button>
+    </header>
+
+    <section class="hero" aria-label="Introduction">
+      <h1>The Personal Curation</h1>
+      <p>
+        Choose a book by its spine, then try to imagine the cover, genre, and story hiding behind it.
+        The piece turns gut instinct into something visible.
+      </p>
+    </section>
+
+    <main class="experience">
+      <section class="shelf-card" aria-labelledby="shelf-title">
+        <div class="shelf-copy">
+          <div>
+            <p class="eyebrow">Bookshelf</p>
+            <h2 id="shelf-title">Pick the book</h2>
+          </div>
+          <p>Before the cover explains itself, the spine is enough to start a story in your head. Choose one and follow your assumptions.</p>
+        </div>
+
+        <div class="scene" id="scene">
+          <div class="shelf-track" id="shelfTrack" aria-live="polite"></div>
+          <p class="scene-hint" id="sceneHint">Select a spine to begin</p>
+        </div>
+      </section>
+
+      <aside class="panel" aria-live="polite">
+        <div class="panel-meta">
+          <div>
+            <p class="eyebrow">Interactive Prompt</p>
+            <h2 id="panelHeading">Choose a spine</h2>
+          </div>
+          <span class="pill" id="stepPill">Waiting</span>
+        </div>
+
+        <p class="panel-intro" id="panelIntro">
+          The right side turns your first impression into a sequence: color, genre, description, then the reveal.
+        </p>
+
+        <div class="panel-bookline" id="bookLine" hidden>
+          <div>
+            <strong id="selectedTitle">No book selected</strong>
+            <span id="selectedPrompt">Pick a spine from the shelf to start.</span>
+          </div>
+          <span class="pill" id="selectedAuthor">Book</span>
+        </div>
+
+        <section class="question" id="questionColor">
+          <p class="question-label">Question 01</p>
+          <h3 class="question-title">Which color feels right?</h3>
+          <div class="option-grid colors" id="colorOptions"></div>
+          <p class="feedback" id="colorFeedback"></p>
+        </section>
+
+        <section class="question" id="questionGenre">
+          <p class="question-label">Question 02</p>
+          <h3 class="question-title">What kind of book do you think this is?</h3>
+          <div class="option-grid text" id="genreOptions"></div>
+          <p class="feedback" id="genreFeedback"></p>
+        </section>
+
+        <section class="question" id="questionDescription">
+          <p class="question-label">Question 03</p>
+          <h3 class="question-title">Which narrative do you assign to it?</h3>
+          <div class="option-grid text" id="descriptionOptions"></div>
+          <p class="feedback" id="descriptionFeedback"></p>
+        </section>
+
+        <section class="reveal" id="revealPanel">
+          <div class="reveal-header">
+            <div>
+              <p class="eyebrow">The Reveal</p>
+              <h2 id="revealTitle">Crying in H Mart</h2>
+            </div>
+            <p id="revealLead">What you imagined beside what the book actually is.</p>
+          </div>
+
+          <div class="reveal-stage">
+            <article class="mini-book" id="guessedBook" aria-label="Your guessed cover"></article>
+
+            <div class="comparison">
+              <div class="tag correct" id="guessTag">Your Guess</div>
+              <div class="tagline" id="guessDescription"></div>
+              <div class="versus">Vs</div>
+              <div class="tag accent" id="actualTag">Actual</div>
+              <div class="tagline" id="actualDescription"></div>
+            </div>
+
+            <article class="mini-book" id="actualBook" aria-label="Actual cover"></article>
+          </div>
+
+          <p class="result-line" id="resultLine"></p>
+          <button class="reset-button" id="resetButton" type="button">Choose Another Book</button>
+        </section>
+
+        <div class="progress" aria-hidden="true">
+          <div class="progress-step" id="progress1"><span></span></div>
+          <div class="progress-step" id="progress2"><span></span></div>
+          <div class="progress-step" id="progress3"><span></span></div>
+        </div>
+      </aside>
+    </main>
+
+    <p class="footer-note">A study in cover design, intuition, and visual bias.</p>
+  </div>
+
+  <div class="about-overlay" id="aboutOverlay" aria-hidden="true">
+    <div class="about-sheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <p class="eyebrow">About</p>
+      <p>
+        This project was inspired by Olivia Hingley's article Has judging a book by its cover gone too far?, which explores how readers often form expectations through color, genre cues, and visual trends before ever engaging with the text itself. By turning that instinct into an interactive bookshelf, the website asks users to make choices based on limited visual information and then confront how quickly those choices become assumptions about tone, story, and meaning.
+      </p>
+      <div class="about-actions">
+        <button id="closeAbout" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
